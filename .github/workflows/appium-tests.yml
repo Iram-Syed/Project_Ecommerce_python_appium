@@ -59,14 +59,18 @@ jobs:
           profile: pixel_6
           emulator-boot-timeout: 1200
           script: |
+           script: |
             adb install apps/mda-2.3.0-27.apk
             appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
             echo "Waiting for Appium server..."
-            for i in {1..30}; do
+            i=0
+            while [ "$i" -lt 30 ]; do
                 if curl -fsS http://127.0.0.1:4723/status > /dev/null; then
                 echo "Appium server is ready!"
                 break
                 fi
+
+                i=$((i + 1))
                 sleep 2
             done
             if ! curl -fsS http://127.0.0.1:4723/status > /dev/null; then
