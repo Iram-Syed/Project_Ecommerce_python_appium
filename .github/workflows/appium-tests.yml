@@ -42,18 +42,21 @@ jobs:
           npm install -g appium@4.0.2
           appium driver install uiautomator2
 
+    
       - name: Start Android emulator and run tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
           profile: pixel_6
+          emulator-boot-timeout: 1200
           script: |
             adb install apps/mda-2.3.0-27.apk
             appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
             sleep 15
             export ANDROID_DEVICE_NAME=emulator-5554
             pytest -m smoke -v -s --alluredir=allure-results
+
 
       - name: Upload Allure results
         if: always()
