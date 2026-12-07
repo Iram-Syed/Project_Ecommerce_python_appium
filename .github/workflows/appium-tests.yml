@@ -12,6 +12,11 @@ jobs:
   android-tests:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -84,6 +89,12 @@ jobs:
         run: |
           allure generate allure-results -o allure-report --clean
 
+      - name: Upload Allure report to GitHub Pages
+        if: success() && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: allure-report/
+
       - name: Upload Allure HTML Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,3 +102,22 @@ jobs:
           name: allure-html-report
           path: allure-report/
           if-no-files-found: warn
+
+  deploy-report:
+    needs: android-tests
+    if: success() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write     
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy Allure report
+        id: deployment
+        uses: actions/deploy-pages@v4
+  
