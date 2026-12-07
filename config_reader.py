@@ -1,0 +1,18 @@
+import configparser
+import os
+
+config = configparser.ConfigParser()
+
+config_path = os.path.join(
+    os.path.dirname(__file__),
+    "config.ini"
+)
+
+config.read(config_path)
+
+
+def get_config(section, key):
+    return config.get(section, key)
+
+def get_boolean_config(section, key):
+    return config.getboolean(section, key)
