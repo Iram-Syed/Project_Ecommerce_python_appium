@@ -53,8 +53,9 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
+          disable-animations: true
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_2
           emulator-boot-timeout: 900
           script: |
             adb install apps/mda-2.3.0-27.apk
