@@ -61,10 +61,21 @@ jobs:
           script: |
             adb install apps/mda-2.3.0-27.apk
             appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
-            sleep 15
+            echo "Waiting for Appium server..."
+            for i in {1..30}; do
+                if curl -fsS http://127.0.0.1:4723/status > /dev/null; then
+                echo "Appium server is ready!"
+                break
+                fi
+                sleep 2
+            done
+            if ! curl -fsS http://127.0.0.1:4723/status > /dev/null; then
+                echo "Appium server failed to start"
+                cat appium.log
+                exit 1
+            fi
             export ANDROID_DEVICE_NAME=emulator-5554
             pytest -m smoke -v -s --alluredir=allure-results
-
 
       - name: Upload Allure results
         if: always()
