@@ -73,3 +73,21 @@ jobs:
             allure-results/
             appium.log
           if-no-files-found: warn
+
+      - name: Install Allure CLI
+        if: always()
+        run: |
+          npm install -g allure-commandline
+
+      - name: Generate Allure HTML Report
+        if: always()
+        run: |
+          allure generate allure-results -o allure-report --clean
+
+      - name: Upload Allure HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: allure-report/
+          if-no-files-found: warn
