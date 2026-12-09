@@ -1,32 +1,33 @@
 from appium.webdriver.common.appiumby import AppiumBy
 from pages.base_page import BasePage
+from config_reader import rid
 
 
 class CartPage(BasePage):
 
     CART_ICON = (
         AppiumBy.ID,
-        "com.saucelabs.mydemoapp.android:id/cartIV"
+        rid("cartIV")
     )
 
     PRODUCT_NAME = (
     AppiumBy.ID,
-    "com.saucelabs.mydemoapp.android:id/titleTV"
+    rid("titleTV")
     )
 
     REMOVE_ITEM = (
         AppiumBy.ID,
-        "com.saucelabs.mydemoapp.android:id/removeBt"
+        rid("removeBt")
     )
 
     QUANTITY = (
     AppiumBy.ID,
-    "com.saucelabs.mydemoapp.android:id/noTV"
+    rid("noTV")
     )
 
     EMPTY_CART_MESSAGE = (
     AppiumBy.ID,
-    "com.saucelabs.mydemoapp.android:id/noItemTitleTV"
+    rid("noItemTitleTV")
 )
 
     def get_quantity(self):

@@ -1,15 +1,16 @@
 from appium.webdriver.common.appiumby import AppiumBy
 from .base_page import BasePage
+from config_reader import rid
 
 
 class LoginPage(BasePage):
 
     MENU_BUTTON = (AppiumBy.ACCESSIBILITY_ID, "View menu")
     LOGIN_MENU = (AppiumBy.ACCESSIBILITY_ID, "Login Menu Item")
-    USERNAME = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/nameET")
-    PASSWORD = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/passwordET")
-    LOGIN_BUTTON = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/loginBtn")
-    LOGIN_ERROR = (AppiumBy.ID,"com.saucelabs.mydemoapp.android:id/passwordErrorTV")
+    USERNAME = (AppiumBy.ID, rid("nameET"))
+    PASSWORD = (AppiumBy.ID, rid("passwordET"))
+    LOGIN_BUTTON = (AppiumBy.ID, rid("loginBtn"))
+    LOGIN_ERROR = (AppiumBy.ID, rid("passwordErrorTV"))
 
     def is_login_error_displayed(self):
         return self.find_element(self.LOGIN_ERROR).is_displayed()
