@@ -14,8 +14,14 @@ class ProductDetailsPage(BasePage):
         "Tap to add product to cart"
     )
 
+#    def increase_quantity(self):
+    #   self.click(self.INCREASE_QUANTITY)
+
     def increase_quantity(self):
-        self.click(self.INCREASE_QUANTITY)
+        self.logger.info("Current page source:")
+        print(self.driver.page_source)
+
+    self.click(self.INCREASE_QUANTITY)
 
     def add_to_cart(self):
         self.click(self.ADD_TO_CART)
