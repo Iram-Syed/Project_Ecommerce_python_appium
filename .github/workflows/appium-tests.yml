@@ -67,7 +67,7 @@ jobs:
             nohup appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
             echo "Waiting for Appium server..."
             i=0; until curl -fsS http://127.0.0.1:4723/status > /dev/null; do i=$((i + 1)); if [ "$i" -ge 30 ]; then echo "Appium server failed to start"; cat appium.log; exit 1; fi; sleep 2; done; echo "Appium server is ready!"
-            ANDROID_DEVICE_NAME=emulator-5554 pytest -m smoke -v -s --alluredir=allure-results
+            ANDROID_DEVICE_NAME=emulator-5554 pytest -v -s --alluredir=allure-results
 
       - name: Upload test results and Appium logs
         if: always()
