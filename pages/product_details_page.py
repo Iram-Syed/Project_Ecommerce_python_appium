@@ -17,9 +17,22 @@ class ProductDetailsPage(BasePage):
 #    def increase_quantity(self):
     #   self.click(self.INCREASE_QUANTITY)
 
+    # def increase_quantity(self):
+    #     self.logger.info("Current page source:")
+    #     print(self.driver.page_source)
+    #     self.click(self.INCREASE_QUANTITY)
+
     def increase_quantity(self):
-        self.logger.info("Current page source:")
-        print(self.driver.page_source)
+        print(self.driver.page_source, flush=True)
+
+        self.logger.info("Current screen size: %s", self.driver.get_window_size())
+        self.logger.info("Current activity: %s", self.driver.current_activity)
+
+        self.driver.swipe(540, 1500, 540, 500, 800)
+
+        print("========== PAGE SOURCE AFTER SCROLL ==========")
+        print(self.driver.page_source, flush=True)
+
         self.click(self.INCREASE_QUANTITY)
 
     def add_to_cart(self):
