@@ -26,9 +26,13 @@ class ProductDetailsPage(BasePage):
         print(self.driver.page_source, flush=True)
 
         self.logger.info("Current screen size: %s", self.driver.get_window_size())
-        self.logger.info("Current activity: %s", self.driver.current_activity)
+        # self.logger.info("Current activity: %s", self.driver.current_activity)
 
-        self.driver.swipe(540, 1500, 540, 500, 800)
+        # self.driver.swipe(540, 1500, 540, 500, 800)
+        size = self.driver.get_window_size()
+        width = size["width"]
+        height = size["height"]
+        self.driver.swipe(width // 2,int(height * 0.78),width // 2,int(height * 0.26),800)
 
         print("========== PAGE SOURCE AFTER SCROLL ==========")
         print(self.driver.page_source, flush=True)

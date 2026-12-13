@@ -1,8 +1,8 @@
 from appium import webdriver
 import os
 from appium.options.android import UiAutomator2Options
+from config_reader import get_config, get_boolean_config, get_app_package
 
-from config_reader import get_config, get_boolean_config
 
 
 def _running_on_browserstack():
@@ -24,7 +24,7 @@ class DriverFactory:
         if not _running_on_browserstack():
             # Local Appium: launch the app already installed on the device.
             Android_automation.device_name = os.getenv("ANDROID_DEVICE_NAME",get_config("android", "device_name"))
-            Android_automation.app_package = get_config("android", "app_package")
+            Android_automation.app_package = get_app_package()
             Android_automation.app_activity = get_config("android", "app_activity")
 
         server_url = get_config("appium", "server_url")
