@@ -87,20 +87,47 @@ jobs:
       - name: Generate Allure HTML Report
         if: always()
         run: |
-          allure generate allure-results -o allure-report --clean
+          mkdir -p site/github-actions
+          if [ -d allure-results ] && [ "$(ls -A allure-results)" ]; then
+            allure generate allure-results -o site/github-actions --clean
+          else
+            echo "No Allure results found"
+          fi
+
+      - name: Create Reports Landing Page
+        if: always()
+        run: |
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Appium Automation Reports</title>
+            <style>
+              body { font-family: Arial; margin: 50px; }
+              a { display: block; margin: 20px 0; font-size: 20px; }
+            </style>
+          </head>
+          <body>
+            <h1>Appium Automation - Test Reports</h1>
+            <a href="local/">Local Android Report</a>
+            <a href="github-actions/">GitHub Actions Report</a>
+            <a href="browserstack/">BrowserStack Report</a>
+          </body>
+          </html>
+          EOF
 
       - name: Upload Allure report to GitHub Pages
         if: always() && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: allure-report/
+          path: site/
 
       - name: Upload Allure HTML Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: allure-html-report
-          path: allure-report/
+          path: site/github-actions/
           if-no-files-found: warn
 
   deploy-report:
