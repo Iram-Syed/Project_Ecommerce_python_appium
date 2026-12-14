@@ -1,3 +1,4 @@
+
 framework: pytest
 
 app: bs://547dbcfe30dac37826016efac39ab9961b72f6e2
@@ -7,9 +8,15 @@ platforms:
     deviceName: Samsung Galaxy S24
     osVersion: "14.0"
 
+  - platformName: android
+    deviceName: Google Pixel 8
+    osVersion: "14.0"
+
 projectName: Project_Ecommerce_python_appium
 buildName: Iram-Appium-Pytest
 
 browserstackLocal: false
 debug: true
 networkLogs: false
+
+
