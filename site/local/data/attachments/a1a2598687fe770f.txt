@@ -1,0 +1,4 @@
+[32mINFO    [0m AppiumDriver:conftest.py:15 Starting Appium driver session
+[32mINFO    [0m ProductsPage:base_page.py:16 Finding element: ('xpath', "//*[@text='Products']")
+[32mINFO    [0m ProductsPage:base_page.py:22 Found the element: ('xpath', "//*[@text='Products']")
+[32mINFO    [0m AppiumDriver:conftest.py:21 Closing Appium driver session

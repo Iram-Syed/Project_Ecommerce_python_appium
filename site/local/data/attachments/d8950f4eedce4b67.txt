@@ -1,0 +1,15 @@
+[32mINFO    [0m AppiumDriver:conftest.py:15 Starting Appium driver session
+[32mINFO    [0m LoginPage:base_page.py:27 Waiting to click element: ('accessibility id', 'View menu')
+[32mINFO    [0m LoginPage:base_page.py:34 Successfully clicked element: ('accessibility id', 'View menu')
+[32mINFO    [0m LoginPage:base_page.py:27 Waiting to click element: ('accessibility id', 'Login Menu Item')
+[32mINFO    [0m LoginPage:base_page.py:34 Successfully clicked element: ('accessibility id', 'Login Menu Item')
+[32mINFO    [0m LoginPage:base_page.py:16 Finding element: ('id', 'com.saucelabs.mydemoapp.android:id/nameET')
+[32mINFO    [0m LoginPage:base_page.py:22 Found the element: ('id', 'com.saucelabs.mydemoapp.android:id/nameET')
+[32mINFO    [0m LoginPage:base_page.py:16 Finding element: ('id', 'com.saucelabs.mydemoapp.android:id/passwordET')
+[32mINFO    [0m LoginPage:base_page.py:22 Found the element: ('id', 'com.saucelabs.mydemoapp.android:id/passwordET')
+[32mINFO    [0m LoginPage:login_page.py:37 Entered login credentials
+[32mINFO    [0m LoginPage:base_page.py:27 Waiting to click element: ('id', 'com.saucelabs.mydemoapp.android:id/loginBtn')
+[32mINFO    [0m LoginPage:base_page.py:34 Successfully clicked element: ('id', 'com.saucelabs.mydemoapp.android:id/loginBtn')
+[32mINFO    [0m LoginPage:base_page.py:16 Finding element: ('id', 'com.saucelabs.mydemoapp.android:id/passwordErrorTV')
+[32mINFO    [0m LoginPage:base_page.py:22 Found the element: ('id', 'com.saucelabs.mydemoapp.android:id/passwordErrorTV')
+[32mINFO    [0m AppiumDriver:conftest.py:21 Closing Appium driver session
